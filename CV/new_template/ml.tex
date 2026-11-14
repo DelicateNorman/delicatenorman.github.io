@@ -1,0 +1,376 @@
+%
+%Academic CV LaTeX Template
+% Author: Dubasi Pavan Kumar
+% LinkedIn: https://www.linkedin.com/in/im-pavankumar/
+% License: MIT
+%
+% For errors, suggestions, \textit{}or improvements, please contact:
+% Email: pavankumard.pg19.ma@nitp.ac.in
+%
+
+
+
+\documentclass[a4paper,11pt]{article}
+\usepackage{xcolor} % 颜色包
+\usepackage{fontawesome5} % 美观的图标包（包含星星）
+% Package imports
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{wrapfig}
+\usepackage{lipsum}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{geometry}
+\usepackage{marvosym}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{cfr-lm}
+\usepackage[T1]{fontenc}
+\usepackage{fontawesome5}
+
+% Color definitions
+\definecolor{darkblue}{RGB}{0,0,139}
+
+% Page layout
+\setlength{\multicolsep}{0pt}
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\geometry{left=1.4cm, top=0.8cm, right=1.2cm, bottom=1cm}
+\setlength{\footskip}{5pt} % Addressing fancyhdr warning
+\definecolor{brightteal}{RGB}{0, 128, 128}
+% Hyperlink setup (moved after fancyhdr to address warning)
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,
+    urlcolor=darkblue,
+}
+
+% Custom box settings
+\usepackage[most]{tcolorbox}
+\tcbset{
+    frame code={},
+    center title,
+    left=0pt,
+    right=0pt,
+    top=0pt,
+    bottom=0pt,
+    colback=gray!20,
+    colframe=white,
+    width=\dimexpr\textwidth\relax,
+    enlarge left by=-2mm,
+    boxsep=4pt,
+    arc=0pt,outer arc=0pt,
+}
+
+% URL style
+\urlstyle{same}
+
+% Text alignment
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item{
+    \textbf{#1}{\hspace{0.5mm}#2 \vspace{-0.5mm}}
+  }
+}
+
+\newcommand{\resumePOR}[3]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}}
+    \end{tabular*}
+    \vspace{-2mm}
+}
+
+\newcommand{\resumeSubheading}[4]{
+\vspace{0.5mm}\item
+    \begin{tabularx}{0.98\linewidth}[t]{X@{\hspace{8pt}}r}
+        \textbf{#1} & \textit{\footnotesize{#4}} \\
+        \textit{\footnotesize{#3}} &  \footnotesize{#2}\\
+    \end{tabularx}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeProject}[4]{
+\vspace{0.5mm}\item
+    \begin{tabularx}{0.98\linewidth}[t]{X@{\hspace{8pt}}r}
+        \textbf{#1} & \textit{\footnotesize{#3}} \\
+        \footnotesize{\textit{#2}} & \footnotesize{#4}
+    \end{tabularx}
+    \vspace{-0.3mm}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\circ$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1.7mm, rightmargin=2ex]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=0.5mm,topsep=1mm,parsep=0pt]}
+
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\cvsection}[1]{%
+\vspace{2mm}
+\begin{tcolorbox}
+    \textbf{\large #1}
+\end{tcolorbox}
+    \vspace{-4mm}
+}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+\newcolumntype{C}{>{\centering\arraybackslash}X}%
+
+% Commands for icon sizing and positioning
+\newcommand{\socialicon}[1]{\raisebox{-0.05em}{\resizebox{!}{1em}{#1}}}
+\newcommand{\ieeeicon}[1]{\raisebox{-0.3em}{\resizebox{!}{1.3em}{#1}}}
+
+% Font options
+\newcommand{\headerfonti}{\fontfamily{phv}\selectfont} % Helvetica-like (similar to Arial/Calibri)
+\newcommand{\headerfontii}{\fontfamily{ptm}\selectfont} % Times-like (similar to Times New Roman)
+\newcommand{\headerfontiii}{\fontfamily{ppl}\selectfont} % Palatino (elegant serif)
+\newcommand{\headerfontiv}{\fontfamily{pbk}\selectfont} % Bookman (readable serif)
+\newcommand{\headerfontv}{\fontfamily{pag}\selectfont} % Avant Garde-like (similar to Trebuchet MS)
+\newcommand{\headerfontvi}{\fontfamily{cmss}\selectfont} % Computer Modern Sans Serif
+\newcommand{\headerfontvii}{\fontfamily{qhv}\selectfont} % Quasi-Helvetica (another Arial/Calibri alternative)
+\newcommand{\headerfontviii}{\fontfamily{qpl}\selectfont} % Quasi-Palatino (another elegant serif option)
+\newcommand{\headerfontix}{\fontfamily{qtm}\selectfont} % Quasi-Times (another Times New Roman alternative)
+\newcommand{\headerfontx}{\fontfamily{bch}\selectfont} % Charter (clean serif font)
+
+
+% Adaptations for Xinglang Zhang; template source: main_overleaf.tex.
+\hypersetup{pdftitle={Xinglang Zhang - Academic CV},pdfauthor={Xinglang Zhang}}
+\newcommand{\result}[1]{\textcolor{brightteal}{\textbf{#1}}}
+\newcommand{\honornote}[1]{{\small\itshape (#1)}}
+\newcommand{\distinction}[1]{\textcolor{brightteal}{#1}}
+\newcommand{\pubnum}[1]{{\small\textbf{[#1]}}}
+\newcommand{\researchtitle}[1]{{\fontsize{12}{14}\selectfont #1}}
+% Small institutional marks, preserving their original aspect ratios.
+\usepackage{graphicx}
+\graphicspath{{CV/icons/}{icons/}{../icons/}}
+\newcommand{\institutionicon}[1]{\raisebox{-0.85mm}{\includegraphics[height=4.2mm,width=5.2mm,keepaspectratio]{#1.png}}\hspace{1.2mm}}
+
+\begin{document}
+\headerfontiii
+\noindent\begin{minipage}[c]{0.75\textwidth}
+\centering
+{\Huge\textbf{Xinglang Zhang}}\\[2mm]
+\small\href{mailto:normanspark@hust.edu.cn}{normanspark@hust.edu.cn}
+\quad | \quad \socialicon{\faGithub}\ \href{https://github.com/DelicateNorman}{GitHub}
+\quad | \quad \socialicon{\faBook}\ \href{https://delicatenorman.github.io}{Personal Page}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.22\textwidth}
+\raggedleft
+\begingroup\setlength{\fboxsep}{1.1mm}\setlength{\fboxrule}{0.55pt}\fcolorbox{black}{white}{\includegraphics[width=2.65cm,trim=0 24bp 0 3bp,clip]{Xinglang_Zhang_headshot.jpg}}\endgroup
+\end{minipage}
+\par\vspace{-2mm}
+\section{\textbf{Education}}
+\resumeSubHeadingListStart
+\resumeSubheading
+{Huazhong University of Science and Technology (HUST)}{}
+{B.S. in Cyber Science and Engineering}{Sept 2024 -- Jun 2028}
+\resumeItemListStart
+\item \textbf{GPA:} 4.80/5.0 \quad \textbf{Weighted Avg:} 94.51 \quad \textbf{Rank:} \result{1/108}
+\item \textbf{Languages:} English (TOEFL 5.5/6, CEFR C1; W6 R6 L5.5 S5; CET-4: 609; CET-6: 611), Chinese (Native)
+\item \textbf{Research Interests:} LLM Reasoning, LLM Test-Time Training, Neural-Symbolic AI, Agents, Tool Learning
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-5mm}
+\section{\textbf{Selected Honors and Awards}}
+
+
+
+\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=1mm,topsep=1mm]
+\item \textbf{Outstanding Student}, Qiming College \honornote{Highest Honor for HUST Undergraduates; \distinction{Top 1.85\%}} \hfill 2025 -- 2027
+\item \textbf{Jin Yugang Lan-Ying Scholarship} \honornote{\distinction{Top 1\%}} \hfill 2025 -- 2026
+\item \textbf{National Scholarship} \honornote{Highest Honor for Chinese Undergraduates; \distinction{Top 0.3\% Nationwide}} \hfill 2025 -- 2026
+\item \textbf{Triple-A ("Sanhao") Student Scholarship} \honornote{\distinction{Top 5.5\%}} \hfill 2025 -- 2026
+\item \textbf{National Scholarship} \honornote{Highest Honor for Chinese Undergraduates; \distinction{Top 0.3\% Nationwide}} \hfill 2024 -- 2025
+\item \textbf{Triple-A ("Sanhao") Student Scholarship} \honornote{\distinction{Top 5.5\%}} \hfill 2024 -- 2025
+% \item \textbf{Outstanding Youth League Member} \honornote{\distinction{Top 4.1\%}} \hfill 2024 -- 2025
+% \item \textbf{Outstanding Youth League Cadre} \honornote{\distinction{Top 4.1\%}} \hfill 2024 -- 2025
+% \item \textbf{Academic Excellence Scholarship} \& \textbf{Self-improvement Scholarship} \honornote{\distinction{Top 10\%}} \hfill 2024 -- 2025
+\end{itemize}
+
+
+\section{\textbf{Publications}}
+{\small * Equal contribution.}
+{\small
+\begin{enumerate}[leftmargin=*,labelsep=0.5em,align=left,label={\textbf{[\arabic*]}},itemsep=1.4mm,topsep=1mm]
+\item \textbf{Xinglang Zhang*}, Yunyao Zhang*, et al. \href{https://arxiv.org/abs/2601.02902}{\textbf{Logical Phase Transitions: Understanding Collapse in LLM Logical Reasoning}}. \textbf{ACL 2026 Main Conference}. \href{https://github.com/AI4SS/Logical-Phase-Transitions}{[Code]}
+\item Yunyao Zhang, \textbf{Xinglang Zhang}, et al. \href{https://arxiv.org/abs/2509.24765}{\textbf{Semantic-Aware Logical Reasoning via a Semiotic Framework}}. \textbf{ACL 2026, \result{Oral}}. \href{https://github.com/AI4SS/Logic-Agent}{[Code]}
+\item \textbf{Xinglang Zhang}, Cheng Qian. \href{https://drive.google.com/file/d/1_pGifgLGeNbYhm97wl-YnW84gn0-pHmm/view?usp=sharing}{\textbf{TRACE: Transfer-Aware Test-Time Training for Tool-Using LLMs}}. \textbf{Conference Submission}.
+\item \textbf{Xinglang Zhang}, Yuanmeng Xiang, et al. \href{https://arxiv.org/abs/2609.18282}{\textbf{Too Good to Be Real? Diagnosing and Reducing the Gap Between AI Preference and Real User Engagement}}. \textbf{Conference Submission}.
+\item Yunyao Zhang*, \textbf{Xinglang Zhang*}, et al. \href{https://arxiv.org/abs/2607.21933}{\textbf{Semiotic Logical Hexagon Theory for LLM Logical Reasoning}}. \textbf{Journal Submission}. \href{https://github.com/AI4SS/Logic-Agent}{[Code]}
+\item Zikai Song, Xiajie Li, Yunyao Zhang, \textbf{Xinglang Zhang}, et al. \href{https://www.researchgate.net/publication/411123257_Social_Intelligence_Modeling_A_Comprehensive_Survey_from_Social_Perception_to_Social_Simulation}{\textbf{Social Intelligence Modeling: A Comprehensive Survey from Social Perception to Social Simulation}}. \href{https://github.com/sait-crypto/Awesome-Social-Intelligence-Modeling-System}{[Code]}
+\item Yunyao Zhang, Zuocheng Ying, \textbf{Xinglang Zhang}. \href{https://arxiv.org/abs/2604.06600}{\textbf{IntervenSim: Intervention-Aware Social Network Simulation for Opinion Dynamics}}. \href{https://github.com/AI4SS/IntervenSim}{[Code]}
+\item Zhiqing Cui, Xinxiang Yin, Yihong Tang, \textbf{Xinglang Zhang}, et al. \href{https://arxiv.org/abs/2608.23525}{\textbf{EarthVerse: Benchmarking Scientific Agents Across Dynamic Earth Systems and Natural Hazards}}. \href{https://cuizhiq.github.io/EarthVerse/}{[Project]}
+\item Xinxiang Yin, \textbf{Xinglang Zhang}, et al. \href{https://openreview.net/forum?id=PWFIHNE28h}{\textbf{From Reflection to Co-Evolution: Self-Evolving Agents with Locally Verified Memory}}.
+\end{enumerate}
+}
+\section{\textbf{Selected Funded Projects}}
+
+
+
+\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=1mm]
+\item \textbf{HUST Undergraduate Natural Science Fund, 2026} --- \textit{Trustworthy Enhancement for Complex Reasoning}; Project Lead; \textbf{CNY 50,000 (approx. US\$7,450)}
+\item \textbf{College Student Innovation and Entrepreneurship Program (University Level)} --- \textit{LLM Logical Reasoning through Philosophical Paradigms}; Project Lead; \textbf{CNY 4,000 (approx. US\$600)}
+\item \textbf{College Student Innovation and Entrepreneurship Program (Hubei Provincial Level)} --- \textit{Trustworthy Enhancement of LLMs via a Neuro-Symbolic Framework}; Project Lead; \textbf{CNY 20,000 (approx. US\$2,980)}
+\end{itemize}
+
+
+\newpage
+\vspace*{2mm}
+\section{\textbf{Research Experience}}
+\resumeSubHeadingListStart
+\resumeProject{\researchtitle{Understanding Multi-Agent Systems}}{Research Intern, System Intelligence Group, \institutionicon{microsoft}Microsoft Research Asia}{Nov 2026 -- May 2027}{Beijing, China}
+\vspace{1mm}
+{\small\textbf{Research Focus:} Multi-Agent Systems}\par
+\vspace{2mm}
+\resumeProject{\researchtitle{TRACE: Transfer-Aware Test-Time Training}}{Research Intern, \institutionicon{uiuc}BLENDER Lab, UIUC}{Jul 2026 -- Present}{}
+\vspace{1mm}
+{\small \textbf{Mentor:} \href{https://qiancheng0.github.io/}{Cheng Qian}\quad \textbf{Lab Director:} \href{https://blender.cs.illinois.edu/hengji.html}{Heng Ji}}\par
+\resumeItemListStart
+
+        \item \textbf{Framework:} Defined \textbf{\textcolor{brightteal}{Transfer Value}} as the target-specific, state-dependent benefit of learning from a self-generated experience.
+
+        \item \textbf{Method:} Developed \textbf{\textcolor{brightteal}{TRACE}}, a gold-free curriculum combining Target Relevance, Current-State Transferability, and Marginal Complementarity through temporary updates and probes.
+
+        \item \textbf{Findings:} Current-state feedback improved selection over stale signals; dynamic selection consistently outperformed a fixed curriculum.
+
+        \item \textbf{Results:} Across four tool-use benchmarks and four main models, improved Overall Exact accuracy over frozen models by \result{13.10--24.42 percentage points}. First-author \textbf{ACL 2027} submission \pubnum{3}.
+    \resumeItemListEnd
+\vspace{1mm}
+\resumeProject{\researchtitle{Anchor: Locally Verified Memory for Self-Evolving Agents}}{Research Collaborator, \institutionicon{hku}HKU CDS}{Aug 2026 -- Oct 2026}{}
+\vspace{1mm}
+{\small \textbf{Advisor:} \href{https://openreview.net/profile?id=~Jian_Qian2}{Jian Qian}}\par
+\resumeItemListStart
+\item \textbf{Framework.} Co-proposed Anchor, a self-evolving agent memory framework that evaluates candidate memories through paired decision replay, combining behavioral shift magnitude and source-role alignment to selectively retain useful experiences.
+\item \textbf{Results.} Co-conducted experiments across ALFWorld, WebShop, and two LLM backbones. Achieved \result{96.27\% ALFWorld success} and \result{73.50 WebShop score} with Qwen3.5-27B, outperforming the strongest baselines while retaining \result{41\% fewer memories} than unfiltered storage. Second-author paper \pubnum{9}.
+\resumeItemListEnd
+\vspace{1mm}
+\resumeProject{\researchtitle{HexLogicAgent: Semantic Reasoning for Reliable LLMs}}{Research Assistant, Intelligent Media Computing and Network Security Lab, \institutionicon{hust}HUST}{Mar 2026 -- Jul 2026}{}
+\vspace{1mm}
+{\small \textbf{Advisor:} \href{https://scholar.google.com/citations?user=1qnuOZsAAAAJ&hl=en}{Zikai Song}}\par
+\resumeItemListStart
+
+        \item \textbf{Framework:} Proposed \textbf{\textcolor{brightteal}{HexLogicAgent}}, a semantic-aware logical reasoning framework that organizes proposition meanings through a logical hexagon before deduction and verification.
+
+        \item \textbf{Theory:} Developed a formal logical hexagon theory for semantic reasoning.
+
+        \item \textbf{Results:} Achieved consistent gains across five logical reasoning benchmarks.
+
+        \item \textbf{Outcome:} Co-first-author \textbf{Artificial Intelligence} submission \pubnum{5}.
+    \resumeItemListEnd
+\vspace{1mm}
+\resumeProject{\researchtitle{OMRA: Synthetic--Real Preference Alignment}}{Project Leader, Intelligent Media Computing and Network Security Lab, \institutionicon{hust}HUST}{Jan 2026 -- May 2026}{}
+\vspace{1mm}
+{\small \textbf{Advisor:} \href{https://scholar.google.com/citations?user=1qnuOZsAAAAJ&hl=en}{Zikai Song}}\par
+\resumeItemListStart
+
+        \item \textbf{Framework:} Proposed \emph{Ontological Preference Measurement} to diagnose synthetic-real preference mismatch across logic, affect, and expression dimensions.
+        \item \textbf{Method:} Developed \textbf{\textcolor{brightteal}{OMRA}} to mask and reconstruct reasoning scaffolds while preserving stance and coherence.
+        \item \textbf{Results:} Reduced marginal, geometric, and transfer gaps by \result{54.4\% on average} across four LLM families; first-author \textbf{NAACL 2027} submission \pubnum{4}. All three reviewers gave an \textbf{OA score of 3.5/5}; the Area Chair gave a \textbf{meta-review score of 4}; \result{top 3\%} of submissions.
+    \resumeItemListEnd
+\vspace{1mm}
+\newpage
+\resumeProject{\researchtitle{Logical Phase Transitions in LLM Reasoning}}{Project Leader, Intelligent Media Computing and Network Security Lab, \institutionicon{hust}HUST}{Aug 2025 -- Jan 2026}{}
+\vspace{1mm}
+{\small \textbf{Advisor:} \href{https://scholar.google.com/citations?user=1qnuOZsAAAAJ&hl=en}{Zikai Song}}\par
+\resumeItemListStart
+
+        \item \textbf{Framework:} Identified \textbf{\textcolor{brightteal}{Logical Phase Transitions}} in LLM reasoning and proposed a \emph{Neural-Symbolic Tuning} framework to stabilize reasoning under increasing logical complexity.
+        \item \textbf{Results:} Across five benchmarks, the method mitigates reasoning collapse, yielding \result{+1.26 (naive)} and \result{+3.95 (CoT)} average accuracy gains with improved generalization.
+        \item \textbf{Outcome:} Published as first author in \textbf{\distinction{ACL 2026} Main Conference} \pubnum{1}.
+    \resumeItemListEnd
+\vspace{1mm}
+\resumeProject{\researchtitle{LogicAgent: Semantic-Aware Logical Reasoning}}{Research Assistant, Intelligent Media Computing and Network Security Lab, \institutionicon{hust}HUST}{Feb 2025 -- Aug 2025}{}
+\vspace{1mm}
+{\small \textbf{Advisor:} \href{https://scholar.google.com/citations?user=1qnuOZsAAAAJ&hl=en}{Zikai Song}}\par
+\resumeItemListStart
+
+        \item \textbf{Framework \& Benchmark:} Proposed \textbf{\textcolor{brightteal}{LogicAgent}}, a semiotic-aware logical reasoning framework, and introduced \emph{RepublicQA}, a benchmark jointly modeling logical and semantic complexity.
+        \item \textbf{Results:} Achieved state-of-the-art results on RepublicQA (+\result{6.25\%}) and strong generalization across four logical reasoning benchmarks (+\result{7.05\%}).
+        \item \textbf{Outcome:} Co-authored paper published in \textbf{\distinction{ACL 2026} Main Conference} \pubnum{2}.
+    \resumeItemListEnd
+\vspace{1mm}
+\resumeSubHeadingListEnd
+
+
+\vspace*{-5mm}
+% Third-page spacing is local: keep the first two pages unchanged.
+\begingroup
+\titleformat{\section}{\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{7mm}{3mm}
+\newcommand{\additionalentry}[4]{%
+  \noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{10pt}}r@{}}
+    \textbf{#1} & \textit{\small #2}\\
+  \end{tabularx}\par\vspace{0.5mm}
+  {\small\textit{#3}}\par\vspace{1.2mm}
+  #4\par
+}
+
+\section{\textbf{Leadership Experience}}
+\additionalentry{Class Representative}{Sept 2024 -- Present}
+{Qiming Experimental Class 2401}
+{Organized academic events, managed administrative tasks, and mentored students to enhance class cohesion.}
+\vspace{4mm}
+\additionalentry{Head of Organization Department}{Sept 2025 -- Present}
+{School of Cyber Science and Engineering}
+{Managed administrative and organizational affairs for the Communist Youth League.}
+\vspace{4mm}
+\additionalentry{Head of Lesson Planning}{Apr 2025 -- Present}
+{Peer Lecturer Group}
+{Fostered academic excellence across the college through peer mentoring and curriculum planning.}
+
+\section{\textbf{Skills}}
+\textbf{ML \& Research Stack}\\[1.2mm]
+Python, C/C++, PyTorch, HuggingFace, LoRA, SFT, RLHF, vLLM\par
+\vspace{3mm}
+\textbf{Mathematical Foundations}\\[1.2mm]
+Linear Algebra, Probability Theory, Calculus, Discrete Mathematics\par
+% Language proficiency remains in Education on page 1.
+
+\section{\textbf{Academic Activities}}
+\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{10pt}}r@{}}
+\textbf{Poster Presenter and Oral Presenter, ACL 2026} & \textit{\small July 1 -- 8, 2026}\\
+\end{tabularx}\par
+\vspace{1mm}
+\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{10pt}}r@{}}
+\textbf{Selected Rising Star Poster Presenter, X-AGI Conference} & \textit{\small Oct. 17 -- 18, 2026}\\
+\end{tabularx}\par
+
+
+\section{\textbf{Service}}
+{\small\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.24}
+\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{10pt}}r@{}}
+\textbf{Conference Secondary Reviewer}, ACL ARR & \textit{October 2026}\\
+\textbf{Conference Reviewer}, ACL ARR & \textit{January, May, and August 2026}\\
+\textbf{Conference Reviewer}, NeurIPS Workshop GenAI4Health & \textit{2026}\\
+\textbf{Conference Reviewer}, ADMA & \textit{2026}\\
+\textbf{Conference Reviewer}, VTC & \textit{2027}\\
+\textbf{Journal Reviewer}, TSCVT, TAAS, Engineering Reports, Applied Research & \textit{2026}\\
+\end{tabularx}\par}
+\endgroup
+\end{document}
